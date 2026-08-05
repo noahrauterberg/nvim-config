@@ -3,7 +3,7 @@ vim.g.mapleader = " "
 
 map("n", "<leader>w", ":update<CR>")
 map("n", "<leader>q", ":quit<CR>")
-map("n", "<leader>e", ":Ex<CR>")
+map("n", "<leader>e", ":Oil<CR>")
 
 -- Move selection up/down
 map("v", "J", ":m '>+1<CR>gv=gv")
