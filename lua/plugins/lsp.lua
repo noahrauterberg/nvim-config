@@ -89,7 +89,7 @@ return {
     vim.lsp.enable("gopls")
     vim.lsp.enable("lua_ls")
     vim.lsp.enable("pyright")
-    vim.lsp.enable("terraformls")
+    -- vim.lsp.enable("terraformls")
     -- vim.lsp.enable("vscode-spring-boot-tools")
     vim.lsp.enable("vtsls")
     vim.lsp.enable("jsonls")

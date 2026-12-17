@@ -44,8 +44,8 @@ map("n", "<C-l>", "<C-w>l") -- move to right window
 map("n", "<C-m>", ":noh<CR>")
 
 -- LSP
--- map("n", "<leader>gD", "<cmd>lua vim.lsp.buf.definition()<CR>", opts) -- goto definition
-map("n", "<leader>gS", "<cmd>hsplit | lua vim.lsp.buf.definition()<CR>", opts) -- goto definition in split
+map("n", "<leader>gD", "<cmd>lua vim.lsp.buf.definition()<CR>", opts) -- goto definition
+map("n", "<leader>gS", "<cmd>vsplit | lua vim.lsp.buf.definition()<CR>", opts) -- goto definition in split
 map("n", "<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<CR>", opts) -- Code actions
 map("n", "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<CR>", opts) -- Rename symbol
 map("n", "<leader>D", "<cmd>lua vim.diagnostic.open_float({ scope = 'line' })<CR>", opts) -- Line diagnostics (float)

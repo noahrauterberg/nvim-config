@@ -1,6 +1,5 @@
 return {
   "nvim-telescope/telescope.nvim",
-  tag = "0.1.5",
   dependencies = { "nvim-lua/plenary.nvim" },
   module = "telescope",
 
@@ -9,11 +8,35 @@ return {
       defaults = {
         path_display = { "truncate" },
         file_ignore_patterns = {
-          ".git/*",
-          "dist/*",
-          "build/*",
-          "target/*",
-          "node_modules/*",
+          "^%.git/",
+          "^dist/",
+          "^build/",
+          "^target/",
+          "^node_modules/",
+          "/%.git/",
+          "/dist/",
+          "/build/",
+          "/target/",
+          "/node_modules/",
+        },
+      },
+      pickers = {
+        find_files = {
+          -- Include gitignored and hidden files, minus VCS, dependency and build dirs
+          find_command = {
+            "rg", "--files", "--color", "never", "--hidden", "--no-ignore",
+            "--glob", "!**/.git",
+            "--glob", "!**/node_modules/",
+            "--glob", "!**/dist/",
+            "--glob", "!**/build/",
+            "--glob", "!**/target/",
+            "--glob", "!**/.next/",
+            "--glob", "!**/.venv/",
+            "--glob", "!**/venv/",
+            "--glob", "!**/__pycache__/",
+            "--glob", "!**/.cache/",
+            "--glob", "!**/.DS_Store",
+          },
         },
       },
     })
@@ -39,7 +62,6 @@ return {
     -- More LSP related keymaps
     vim.keymap.set("n", "<leader>lds", builtin.lsp_document_symbols, {})
     vim.keymap.set("n", "<leader>gi", builtin.lsp_implementations, {})
-    vim.keymap.set("n", "<leader>gD", builtin.lsp_definitions, {})
     vim.keymap.set("n", "<leader>gr", builtin.lsp_references, {})
 
     vim.keymap.set('n', '<leader>pws', function()
